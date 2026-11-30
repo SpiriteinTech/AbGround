@@ -1,16 +1,26 @@
-# AbGround — IL7RA VHH Design Benchmark
+# AbGround
 
-This release contains the code, inputs, and archived scores for the IL‑7Rα (IL7RA) VHH benchmark. It covers four backbone generators and three sequence design methods across four starting VHH frameworks. The BoltzGen native branch has its own analysis and selection.
+**AbGround** is an experimental benchmark designed to evaluate AI-designed single-domain antibodies (VHHs) under standardized wet-lab assay conditions. By combining **independent retrospective reassessment** of published binders with **prospective *de novo* testing**, AbGround provides ground-truth experimental data across binding kinetics, target specificity, and biophysical developability.
 
-1. Target structure, starting frameworks, hotspot and CDR definitions. [IL7RA inputs](configs/IL7RA/README.md)
-2. Stage entry points, file formats and selection rules. [Workflow](docs/workflow.md)
-3. Software, weights, databases and path configuration by stage. [Dependencies](docs/dependencies.md)
-4. Evaluation records, field definitions and the archive checksum. [Archived scores](data/README.md)
+[![Graphical abstract showing independent VHH retesting, prospective IL-7Rα and PD-L1 screens, and kinetic and biophysical comparisons](fig/GA.png)](fig/GA.pdf)
 
-| Directory | Contents |
+---
+
+## Key Findings
+
+- **Reassessment of published VHHs.** Of 124 VHHs selected for reassessment, **46** yielded a fitted dissociation constant ($K_D$) under our assay conditions. Of those 46, **21** also showed nonspecific signals in the initial screen.
+- **Prospective design campaigns.** For IL-7Rα, **9 of 221** selected candidates yielded fitted affinities of **8.8–37.6 nM**. For PD-L1, **none of 105** candidates yielded a reportable affinity.
+- **Binding kinetics.** Across published records pooled for IL-7Rα and PD-L1, AI-designed binders had a lower median association rate and a higher median dissociation rate than patent-derived reference molecules. The distributions overlapped.
+- **Biophysical properties.** Even among samples with measurable target binding, VHHs varied substantially in thermal stability, heat-induced aggregation and nonspecific binding.
+
+---
+
+## IL-7Rα Design Workflow
+
+The code covers the IL-7Rα (IL7RA) campaign. Starting from four VHH frameworks, we compared four backbone generators paired with three MPNN sequence design methods. We packed side chains and evaluated the designs with Rosetta, AlphaFold 2 and AlphaFold 3.
+
+| Resource | Contents |
 | --- | --- |
-| [`configs/`](configs/) | Target and framework structures, hotspot and CDR definitions, and model-specific inputs |
-| [`generate/`](generate/), [`mpnn/`](mpnn/) | Backbone generation, IgGM backbone repair, and sequence design |
-| [`packing/`](packing/), [`score/`](score/) | Sequence backfill, side-chain packing, silent conversion, scoring, and selection |
-| [`boltzgen_native/`](boltzgen_native/) | Native BoltzGen refolding, analysis, merging, and selection |
-| [`data/`](data/) | IL7RA score archive and checksum |
+| [Inputs](configs/IL7RA/README.md) | IL-7Rα structure, VHH frameworks and method-specific configurations |
+| [Workflow](docs/workflow.md) | [Backbone generation](generate/), [sequence design](mpnn/), [packing](packing/) and [scoring](score/), plus [BoltzGen’s native sequence design workflow](boltzgen_native/) |
+| [Software environments](docs/dependencies.md) | Programs, packages and model weights used at each stage |
