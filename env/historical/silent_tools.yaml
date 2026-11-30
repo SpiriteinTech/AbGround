@@ -1,0 +1,31 @@
+software: silent_tools
+stages:
+- binary_silent_conversion
+runtime:
+  source_backbones:
+  - BoltzGen
+  - PPIFlow
+  pyrosetta: 2026.03+releasequarterly.5e498f1409c68ade56c8ce5842bf79e1b02e8db4
+environment_requirements:
+  # The tool distribution and its command-line utilities share one Python environment.
+  python: null
+  packages:
+    silent_tools: null
+    numpy: null
+  executables:
+  - bash
+  - silentfrompdbs
+  - silentls
+  - silentrename
+  - silentslice
+  # silentfrompdbs looks for score_jd2 on PATH, then falls back to its pyjd2 script.
+  conversion_backends:
+  - executable: score_jd2
+    provided_by: Rosetta
+  - executable: pyjd2
+    requires_package: pyrosetta
+  source:
+  - https://github.com/bcov77/silent_tools/blob/a95d0831909ae454a1cd3932f41541ac3bc40b92/setup.py
+  - https://github.com/bcov77/silent_tools/blob/a95d0831909ae454a1cd3932f41541ac3bc40b92/silentfrompdbs
+  - ../../packing/archive.py
+  - ../../score/handoff.py

@@ -1,0 +1,36 @@
+software: AlphaFold 3
+version: 3.0.0
+stages:
+- af3_structure_evaluation
+entry_point: run_alphafold.py
+environment_requirements:
+  # Python constraint from v3.0.0 pyproject.toml. Package versions are the
+  # upstream release lock for its direct dependencies and CUDA JAX backend.
+  python: '>=3.11'
+  packages:
+    absl-py: '==2.1.0'
+    chex: '==0.1.87'
+    dm-haiku: '==0.0.13'
+    dm-tree: '==0.1.8'
+    'jax[cuda12]': '==0.4.34'
+    jaxlib: '==0.4.34'
+    jax-cuda12-pjrt: '==0.4.34'
+    'jax-cuda12-plugin[with-cuda]': '==0.4.34'
+    jax-triton: '==0.2.0'
+    jaxtyping: '==0.2.34'
+    numpy: '==2.1.3'
+    rdkit: '==2024.3.5'
+    triton: '==3.1.0'
+    tqdm: '==4.67.0'
+    zstandard: '==0.23.0'
+  # The v3.0.0 data pipeline looks these up on PATH. Its image uses HMMER 3.4.
+  executables: [jackhmmer, nhmmer, hmmalign, hmmsearch, hmmbuild]
+  source:
+  - https://github.com/google-deepmind/alphafold3/blob/v3.0.0/pyproject.toml
+  - https://github.com/google-deepmind/alphafold3/blob/v3.0.0/requirements.txt
+  - https://github.com/google-deepmind/alphafold3/blob/v3.0.0/run_alphafold.py
+  - https://github.com/google-deepmind/alphafold3/blob/v3.0.0/docker/Dockerfile
+runtime:
+  launcher_module: alphafold3/3.0.0
+databases:
+  pdb_archive: pdb_2022_09_28_mmcif_files.tar

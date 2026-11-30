@@ -1,0 +1,30 @@
+software: RFAntibody
+commit: 8fe311415754e0276d1a39c87c57e69c88927a2d
+stages:
+- backbone_generation
+entry_point: rfdiffusion
+runtime:
+  environment_manager: venv
+environment_requirements:
+  # Declared project dependencies, with the DGL build from the upstream uv source.
+  python: ==3.10.*
+  packages:
+    torch: ==2.3.*
+    torchaudio: null
+    torchvision: null
+    torch-utils: null
+    numpy: '>=1.0,<2.0'
+    cuda-python: ==11.8
+    hydra-core: null
+    icecream: null
+    opt-einsum: null
+    biotite: '>=0.38.0'
+    dgl: ==2.4.0+cu118
+    e3nn: null
+    pyrsistent: null
+    click: '>=8.0.0'
+    pandas: null
+  executables:
+  - rfdiffusion
+  source:
+  - https://github.com/RosettaCommons/RFantibody/blob/8fe311415754e0276d1a39c87c57e69c88927a2d/pyproject.toml

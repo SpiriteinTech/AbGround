@@ -1,0 +1,27 @@
+software: RosettaScripts
+version: release-371
+stages:
+- interface_scoring
+runtime:
+  openmpi: 3.1.6
+  dependencies:
+  - DAlphaBall
+  - PSIPRED
+scoring_protocol:
+  file: score/rosetta/score.xml
+environment_requirements:
+  # Native software used by the MPI scoring launcher and scoring protocol.
+  packages:
+    Rosetta: null
+    OpenMPI: null
+    DAlphaBall: null
+    PSIPRED: null
+  executables:
+  - bash
+  - mpirun
+  - rosetta_scripts.mpi.linuxgccrelease
+  - DAlphaBall.gcc
+  - runpsipred_single
+  source:
+  - ../../score/score_rosetta.sh
+  - ../../score/rosetta/score.xml

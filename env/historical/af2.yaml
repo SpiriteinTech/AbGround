@@ -1,0 +1,52 @@
+software: AlphaFold2 initial guess
+stages:
+- af2_structure_evaluation
+environment_requirements:
+  # The initial-guess fork specifies the AF2 series and PyRosetta. Runtime
+  # imports also include the libraries below. The fork declares no Python pin.
+  python: null
+  packages:
+    alphafold: '==2.2.*'
+    pyrosetta: null
+    silent_tools: null
+    absl-py: null
+    biopython: null
+    dm-haiku: null
+    dm-tree: null
+    jax: null
+    jaxlib: null
+    ml-collections: null
+    numpy: null
+    pandas: null
+    scipy: null
+    tensorflow: null
+  source:
+  - ../../score/af2_predictor.py
+  - AF_mutimer-initialguess at 92fc489fd952a6331f8d692864e394097604a905 (README.md, alphafold/model/model.py, alphafold/data/msa_pairing.py)
+runtime:
+  environment_manager: conda
+  launcher_cuda_toolkit_when_available: '11.8'
+  dependencies:
+  - PyRosetta
+  - silent_tools
+  # The benchmark smoke import check recorded the active NumPy and pandas.
+  smoke_import_versions:
+    numpy: '1.21.6'
+    pandas: '1.5.3'
+    source: Benchmark archive rosetta/MILESTONES_AND_DECISIONS.md, 2026-09-22, import check after job 1299740
+  # A later inventory of the same af2_guess environment records these builds.
+  # NumPy above is the imported version, confirmed by the later runtime probe.
+  later_af2_guess_inventory:
+    python: '3.10.20'
+    biopython: '1.79'
+    dm-haiku: '0.0.4'
+    jax: '0.2.26'
+    jaxlib: '0.1.76+cuda11.cudnn805'
+    ml-collections: '0.1.0'
+    pyrosetta: '2024.39+release.59628fb'
+    scipy: '1.7.3'
+    tensorflow: '2.8.0'
+    source: Benchmark archive 02_full_pipeline/RFD4/input/af2_execution_v2_n16/discovery.txt and numpy_environment_diagnosis.txt
+historical_script:
+  file: predict_af2.py
+model: model_3_multimer_v2

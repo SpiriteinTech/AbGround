@@ -1,0 +1,30 @@
+software: IgGM
+commit: 06abc563b3fc8c7ea020543add16b69b6f8a1c8d
+stages:
+- backbone_generation
+entry_point: design.py
+historical_launcher: launch_iggm.py
+runtime:
+  environment_manager: conda
+environment_requirements:
+  # Selected packages from the upstream environment export. The upstream setup guide also lists unpinned PyG extensions.
+  python: ==3.10.14
+  packages:
+    pytorch: ==2.0.1
+    pytorch-cuda: ==11.7
+    pyg: ==2.5.2
+    numpy: ==1.23.5
+    scipy: ==1.14.0
+    biopython: ==1.79
+    pyyaml: ==6.0.1
+    ml-collections: ==0.1.1
+    tqdm: ==4.66.4
+    pyg_lib: null
+    torch_scatter: null
+    torch_sparse: null
+    torch_cluster: null
+    torch_spline_conv: null
+  source:
+  - https://github.com/TencentAI4S/IgGM/blob/06abc563b3fc8c7ea020543add16b69b6f8a1c8d/environment.yaml
+  - https://github.com/TencentAI4S/IgGM/blob/06abc563b3fc8c7ea020543add16b69b6f8a1c8d/README.md
+  - https://github.com/TencentAI4S/IgGM/blob/06abc563b3fc8c7ea020543add16b69b6f8a1c8d/design.py

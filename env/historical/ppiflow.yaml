@@ -1,0 +1,29 @@
+software: PPIFlow
+commit: 920975e42fcaae80f6f10f7b9c21a4d57058d673
+stages:
+- backbone_generation
+entry_point: sample_antibody_nanobody.py
+runtime:
+  launcher_cuda_toolkit: '13.2'
+checkpoints:
+  nanobody: nanobody.ckpt
+environment_requirements:
+  # Selected packages from the upstream environment export.
+  python: ==3.10.13
+  packages:
+    torch: ==2.3.1+cu121
+    numpy: ==1.26.3
+    pandas: ==2.2.3
+    biopython: ==1.83
+    pyyaml: ==6.0.2
+    hydra-core: ==1.3.2
+    omegaconf: ==2.3.0
+    lightning: ==2.5.0.post0
+    torch-scatter: ==2.1.2+pt23cu121
+    scipy: ==1.15.2
+    einops: ==0.8.1
+  source:
+  - https://github.com/Mingchenchen/PPIFlow/blob/920975e42fcaae80f6f10f7b9c21a4d57058d673/tools/PPIFlow/environment.yml
+  - https://github.com/Mingchenchen/PPIFlow/blob/920975e42fcaae80f6f10f7b9c21a4d57058d673/tools/PPIFlow/sample_antibody_nanobody.py
+  - https://github.com/Mingchenchen/PPIFlow/blob/920975e42fcaae80f6f10f7b9c21a4d57058d673/tools/PPIFlow/experiments/inference_antibody.py
+  - https://github.com/Mingchenchen/PPIFlow/blob/920975e42fcaae80f6f10f7b9c21a4d57058d673/tools/PPIFlow/data/utils.py

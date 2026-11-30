@@ -1,0 +1,21 @@
+software: PDBFixer
+stages:
+- iggm_backbone_repair
+historical_script:
+  file: fix_pdb.py
+runtime:
+  device: CPU
+  dependencies:
+  - OpenMM
+environment_requirements:
+  # Reference versions from the upstream IgGM environment export.
+  # The benchmark repair log identifies the CPU backend only.
+  python: '==3.10.14'
+  packages:
+    pdbfixer: '==1.9'
+    openmm: '==8.1.1'
+    numpy: '==1.23.5'
+  source:
+  - https://github.com/TencentAI4S/IgGM/blob/06abc563b3fc8c7ea020543add16b69b6f8a1c8d/environment.yaml
+  - https://github.com/openmm/pdbfixer/blob/1.9/pdbfixer/pdbfixer.py
+  - ../../mpnn/repair_iggm_backbone.py
