@@ -2,6 +2,8 @@
 
 **AbGround** is an experimental benchmark designed to evaluate AI-designed single-domain antibodies (VHHs) under standardized wet-lab assay conditions. By combining **independent retrospective reassessment** of published binders with **prospective *de novo* testing**, AbGround provides ground-truth experimental data across binding kinetics, target specificity, and biophysical developability.
 
+The data supporting the findings of this study are available on the Spiritein website at <https://www.spiritein.com/>.
+
 [![Graphical abstract showing independent VHH retesting, prospective IL-7Rα and PD-L1 screens, and kinetic and biophysical comparisons](fig/GA.png)](fig/GA.pdf)
 
 ---
