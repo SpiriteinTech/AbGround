@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-TARGETS = ("IL7RA",)
+TARGETS = ("IL7RA", "PDGFRB")
 FLOWS = ("boltzgen", "ppiflow", "rfantibody", "iggm")
 MODELS = ("proteinmpnn", "solublempnn", "antibmpnn")
 
