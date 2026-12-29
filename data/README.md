@@ -1,4 +1,24 @@
-# Archived IL7RA and PDGFRB scores
+# Experimental data and computational design scores
+
+## Experimental data
+
+The [VHH experimental summary](VHH_Literature_Retest_and_Prospective_Design.xlsx) covers literature retests and prospective designs. Raw assay data are available in [BLI](BLI/), [BVP-ELISA](BVP-Elisa/), and [nanoDSF](nanoDSF/).
+
+## PD-L1 design scores
+
+[PDL1_scores.xlsx](PDL1_scores.xlsx) contains computational scores for the 105 PD-L1 VHH candidates selected for experimental testing. Each worksheet contains one row per selected candidate and retains the scores reported by that design method.
+
+| Worksheet | Selected candidates |
+| --- | ---: |
+| BoltzGen | 40 |
+| Germinal | 20 |
+| HalluDesign | 20 |
+| OpenDDE | 25 |
+| **Total** | **105** |
+
+Use `Sample ID` to match candidates to available records in the VHH experimental summary.
+
+## Archived IL7RA and PDGFRB scores
 
 Each archive contains one row per design source for the structure generation × MPNN benchmark. It includes historical Rosetta and AlphaFold 2 scores and all source-level AlphaFold 3 evaluations, including scores below the final thresholds.
 
