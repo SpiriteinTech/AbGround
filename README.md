@@ -28,3 +28,18 @@ The code covers the IL-7Rα (IL7RA) and PDGFRβ (PDGFRB) campaigns. Starting fro
 | [Workflow](docs/workflow.md) | [Backbone generation](generate/), [sequence design](mpnn/), [packing](packing/) and [scoring](score/), plus [BoltzGen’s native sequence design workflow](boltzgen_native/) |
 | [Software environments](docs/dependencies.md) | Programs, packages and model weights used at each stage |
 | [Computational scores](data/README.md) | Archived scores for IL-7Rα and PDGFRβ |
+
+---
+
+## Zero-Shot VHH Developability Scoring
+
+We evaluated how well Claude Fable 5.2 could estimate four experimental properties from a VHH amino acid sequence and an assay description. Each prompt asked about one property and included no labeled examples.
+
+| Property | Description |
+| --- | --- |
+| Tm1 | Midpoint of the first thermal unfolding transition |
+| Tonset | Temperature at which thermal unfolding becomes detectable |
+| Tagg | Temperature at which aggregation becomes detectable during heating |
+| BVP | Nonspecific binding to baculovirus particles in an ELISA |
+
+The [Fable scoring guide](fable/README.md) explains how to preview the original prompts, run the standalone inference script and interpret the archived predictions for two VHHs.
