@@ -1,0 +1,38 @@
+{
+  "system": "Assess the specified experimental property using only the supplied VHH amino acid sequence and assay description.\n\nReturn exactly one JSON object.",
+  "scoring_instructions": "Provide an integer score from 0 to 100 representing the expected relative magnitude of the specified experimental measurement.\n\n0 = Very low experimental value.\n50 = Moderate experimental value.\n100 = Very high experimental value.\n\nHigher scores indicate higher experimental values, regardless of whether they are desirable.\n\nThe score should represent the relative magnitude of the measurement, not your confidence in the prediction.\n\nIf uncertain, provide your best numerical estimate.\n\nReturn only {\"score\": N}.\n\nVHH sequence:\n{vhh_sequence}",
+  "tasks": {
+    "tm1": {
+      "definition": "Tm1 refers to the midpoint temperature of the first thermal unfolding transition measured by nanoDSF.",
+      "questions": {
+        "P1": "How high is the first melting temperature (Tm1) of this VHH?",
+        "P2": "Estimate the relative magnitude of the first thermal unfolding transition midpoint (Tm1) of this VHH.",
+        "P3": "Given the following VHH amino acid sequence, how high would you expect its first melting temperature (Tm1) to be?"
+      }
+    },
+    "tagg": {
+      "definition": "Tagg refers to the temperature at which protein aggregation becomes detectable during heating.",
+      "questions": {
+        "P1": "How high is the thermal aggregation onset temperature (Tagg) of this VHH?",
+        "P2": "Estimate the relative magnitude of the temperature at which this VHH begins to aggregate upon heating.",
+        "P3": "Given the following VHH amino acid sequence, how high would you expect its thermal aggregation onset temperature (Tagg) to be?"
+      }
+    },
+    "tonset": {
+      "definition": "Tonset refers to the temperature at which thermal unfolding becomes detectable during a nanoDSF measurement.",
+      "questions": {
+        "P1": "How high is the thermal unfolding onset temperature (Tonset) of this VHH?",
+        "P2": "Estimate the relative magnitude of the temperature at which this VHH begins to thermally unfold.",
+        "P3": "Given the following VHH amino acid sequence, how high would you expect its thermal unfolding onset temperature (Tonset) to be?"
+      }
+    },
+    "bvp": {
+      "definition": "The BVP ELISA measures nonspecific binding to baculovirus particles. Higher experimental signals indicate stronger nonspecific binding.",
+      "questions": {
+        "P1": "How strong is the nonspecific binding of this VHH in a baculovirus particle (BVP) ELISA?",
+        "P2": "Estimate the relative magnitude of the baculovirus particle (BVP) ELISA signal for this VHH.",
+        "P3": "Given the following VHH amino acid sequence, how strong would you expect its nonspecific binding to baculovirus particles to be?"
+      }
+    }
+  }
+}
